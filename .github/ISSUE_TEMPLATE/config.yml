@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/tempro-app/.github/blob/main/SECURITY.md
     about: Please report vulnerabilities privately, never in public issues.
   - name: Questions and ideas
-    url: https://github.com/orgs/tempro-app/discussions
+    url: https://github.com/tempro-app/server/discussions
     about: Ask questions and discuss ideas with the community.
