@@ -27,6 +27,21 @@ jobs:
       working-directory: web/panel
 ```
 
+### Versioning of the reusable workflows
+
+Callers reference the workflows at `@main` while there are no releases, so a
+change here affects every repository at once: keep changes backwards
+compatible and protect `main`. Once releases exist, tag them (for example
+`v1`) and have callers pin the tag instead of `@main`.
+
+### Pinning third-party actions
+
+Third-party actions that receive write permissions or secrets must be pinned
+to a full commit SHA (with the version in a comment), because a moved tag
+would run with those privileges. The reusable workflows here only get
+`contents: read` and no secrets, so their actions stay on major-version tags
+(`@v2`) and are updated by Dependabot. Pin them to SHAs if that changes.
+
 ## Running checks
 
 This repository has no code. Workflow syntax can be checked locally with

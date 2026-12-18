@@ -2,10 +2,10 @@
 
 Version 1.0
 
-This agreement is between you ("You") and the maintainers of the tempro
-project, acting on behalf of the project ("the Project"). It applies to every
-contribution You submit to any repository of the
-[tempro-app](https://github.com/tempro-app) organization.
+This agreement is between you ("You") and the owners of the
+[tempro-app](https://github.com/tempro-app) GitHub organization, who maintain
+and distribute tempro ("the Project"). It applies to every contribution You
+submit to any repository of that organization.
 
 ## 1. Definitions
 
@@ -66,3 +66,5 @@ Comment on Your first pull request with:
 > I have read the tempro CLA and I agree to its terms.
 
 Your signature applies to all of Your future Contributions to the Project.
+A CLA bot will be configured to record signatures automatically; until then,
+maintainers check the comment before merging.

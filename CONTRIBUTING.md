@@ -24,16 +24,17 @@ repository has its own, more specific `CONTRIBUTING.md`.
 - **Clean boundaries.** Domain code (`tempro-core`) never depends on IO,
   frameworks or databases. Adapters depend on the domain, not the opposite.
 - **No secrets in Git.** Never commit `.env` files, keys, certificates or
-  credentials. Use the provided `.env.example` files.
+  credentials. Where a repository ships a `.env.example`, copy it to `.env`.
 - **English** for code, comments, commit messages and documentation.
 
 ## Quality bar
 
-Every repository runs its checks in CI and they must pass:
+Every repository runs its checks in CI and they must pass. Some checks are
+specific to one repository (noted below):
 
 | Area | Checks |
 |---|---|
-| Rust | `cargo fmt --check`, `cargo clippy -- -D warnings`, tests, `cargo-deny`; 100% line coverage for `tempro-core` |
+| Rust | `cargo fmt --check`, `cargo clippy -- -D warnings`, tests, `cargo-deny`; in the server repository also 100% line coverage for `tempro-core` |
 | TypeScript | ESLint, `tsc` strict, Vitest with coverage thresholds |
 | Kotlin | Unit tests in `commonTest`, desktop and Android builds |
 | Infrastructure | `yamllint`, `ansible-lint`, `helm lint` |
