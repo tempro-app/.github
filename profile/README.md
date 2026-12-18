@@ -19,7 +19,7 @@ Licensed under AGPL-3.0.
 | [app](https://github.com/tempro-app/app) | Kotlin Multiplatform apps: Android, desktop (Windows, Linux), Android TV, web demo |
 | [templates](https://github.com/tempro-app/templates) | Website templates for businesses (MiniJinja + CSS, no JavaScript) |
 | [infra](https://github.com/tempro-app/infra) | Ansible roles, Helm chart and deployment guides |
-| [website](https://github.com/tempro-app/website) | Project website, documentation and design documents |
+| [website](https://github.com/tempro-app/website) | Project website and documentation |
 | [.github](https://github.com/tempro-app/.github) | Community files and reusable CI workflows |
 
 ## Contributing
