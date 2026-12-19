@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    name: script tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test the shared scripts
+        run: node --test "scripts/*.test.mjs"
+
+  # The reusable workflow checked against this repository, with the script of
+  # the commit under test.
+  file-length:
+    uses: ./.github/workflows/file-length.yml
+    with:
+      tool-ref: ${{ github.event.pull_request.head.sha || github.sha }}
