@@ -1,0 +1,43 @@
+# Reusable check: fails when a source file is longer than the line limit
+# (600 by default). Settings and files frozen at their current size live in
+# `.file-length.json` at the root of the calling repository; see
+# scripts/file-length.mjs in this repository.
+#
+# Usage from another repository:
+#   jobs:
+#     file-length:
+#       uses: tempro-app/.github/.github/workflows/file-length.yml@main
+name: file-length
+
+on:
+  workflow_call:
+    inputs:
+      tool-ref:
+        description: Ref of tempro-app/.github to take the check script from.
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: file length
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository to check
+        uses: actions/checkout@v7
+        with:
+          path: repo
+      - name: Check out the check script
+        uses: actions/checkout@v7
+        with:
+          repository: tempro-app/.github
+          ref: ${{ inputs.tool-ref }}
+          path: tool
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Enforce the limit
+        run: node tool/scripts/file-length.mjs repo
